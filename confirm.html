@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Konfirmasi Pesanan - Profumade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF6363',
+          }
+        }
+      }
+    }
+  </script>
+  </head>
+<div class="bg-black text-white text-sm text-center py-2 px-4">
+    Summer Sale For All Perfume And Free Express Delivery - OFF 50%! 
+    <a href="#" class="font-bold underline ml-2">ShopNow</a>
+  </div>
+
+ <nav class="flex justify-between items-center px-8 py-4 border-b">
+  <div class="text-xl font-bold">Profumade</div>
+
+  <ul class="flex space-x-6 text-sm">
+    <li><a href="#" class="underline underline-offset-4">Home</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+
+  <div class="flex items-center space-x-4">
+    <!-- Search bar -->
+    <div class="relative">
+      <input type="text" placeholder="Search..." class="border rounded-full px-4 py-1 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-primary" />
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 absolute top-1/2 right-3 transform -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M16.65 16.65A7 7 0 1110 3a7 7 0 016.65 13.65z" />
+      </svg>
+    </div>
+
+     <!-- Cart Icon -->
+    <a href="cart.html" class="relative ml-4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d=""M3 3h2l.4 2M7 13h13l-1.5 6H7l-2-8H3m5 0l1.5-6h9l1 4H7z" />
+      </svg>
+      <span id="cart-count" class="absolute -top-2 -right-2 bg-primary text-white text-xs px-1 rounded-full">2</span>
+    </a>
+
+    <!-- Profile Icon -->
+    <a href="profile.html">
+      <img src="image/jisoo2.jpg" alt="Profile" class="h-8 w-8 rounded-full object-cover" />
+      </a>
+
+  </div>
+</nav>
+
+
+  <div class="max-w-2xl mx-auto">
+    <div class="bg-white shadow-xl rounded-xl p-6 space-y-6">
+      <h1 class="text-2xl font-bold text-primary">Detail Pesanan</h1>
+
+      <div id="order-summary" class="space-y-4"></div>
+
+      <div class="border-t pt-4 text-sm text-gray-700">
+        <div class="flex justify-between mb-1">
+          <span>Total:</span>
+          <span id="total-price" class="font-semibold text-black"></span>
+        </div>
+        <div class="flex justify-between mb-1">
+          <span>Metode Pembayaran:</span>
+          <span id="payment-method" class="font-semibold text-black"></span>
+        </div>
+        <div class="flex justify-between">
+          <span>Tanggal:</span>
+          <span id="order-date"></span>
+        </div>
+      </div>
+
+      <div class="text-center pt-4">
+        <a href="home.html" class="bg-primary hover:bg-red-600 text-white px-6 py-3 rounded-md transition">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const order = JSON.parse(sessionStorage.getItem("orderData"));
+
+    if (!order) {
+      document.getElementById("order-summary").innerHTML = "<p class='text-red-500'>Tidak ada data pesanan.</p>";
+    } else {
+      const container = document.getElementById("order-summary");
+
+      order.items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "flex items-center gap-4 p-3 bg-gray-50 rounded-lg shadow-sm";
+        div.innerHTML = `
+          <img src="${item.image}" class="w-16 h-16 object-cover rounded border">
+          <div>
+            <div class="font-semibold text-gray-800">${item.name}</div>
+            <div class="text-sm text-gray-500">Qty: ${item.quantity} x $${item.price.toFixed(2)}</div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById("total-price").textContent = `$${order.total.toFixed(2)}`;
+      document.getElementById("payment-method").textContent = order.paymentMethod;
+      document.getElementById("order-date").textContent = new Date(order.date).toLocaleString();
+    }
+  </script>
+</body>
+</html>

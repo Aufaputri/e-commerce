@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - Profumade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#E94E4E',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-black">
+  <div class="bg-black text-white text-sm text-center py-2 px-4">
+    Summer Sale For All Perfume And Free Express Delivery - OFF 50%! 
+    <a href="#" class="font-bold underline ml-2">ShopNow</a>
+  </div>
+
+  <nav class="flex justify-between items-center px-8 py-4 border-b">
+    <div class="text-xl font-bold">Profumade</div>
+    <ul class="flex space-x-6 text-sm">
+      <li><a href="#" class="underline underline-offset-4">Home</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="flex items-center space-x-4">
+      <div class="relative">
+        <input type="text" placeholder="Search..." class="border rounded-full px-4 py-1 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-primary" />
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 absolute top-1/2 right-3 transform -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M16.65 16.65A7 7 0 1110 3a7 7 0 016.65 13.65z" />
+        </svg>
+      </div>
+
+      <a href="cart.html" class="relative ml-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h13l-1.5 6H7l-2-8H3m5 0l1.5-6h9l1 4H7z" />
+        </svg>
+        <span id="cart-count" class="absolute -top-2 -right-2 bg-primary text-white text-xs px-1 rounded-full">2</span>
+      </a>
+
+      <a href="profile.html">
+    <img src="image/jisoo2.jpg" alt="Profile" class="h-8 w-8 rounded-full object-cover" />
+    </a>
+    </div>
+  </nav>
+
+  <div class="max-w-lg mx-auto space-y-6 px-4 py-10">
+    <h1 class="text-2xl font-bold mb-4">Checkout</h1>
+
+    <div id="checkout-list" class="space-y-4"></div>
+
+    <div class="border-t pt-4">
+      <div class="flex justify-between text-sm mb-1">
+        <span>Subtotal:</span><span id="subtotal">$0</span>
+      </div>
+      <div class="flex justify-between text-sm mb-1">
+        <span>Shipping:</span><span>Free</span>
+      </div>
+      <hr class="my-2">
+      <div class="flex justify-between font-bold text-lg">
+        <span>Total:</span><span id="total">$0</span>
+      </div>
+    </div>
+
+    <!-- Payment method -->
+    <div>
+      <div class="flex items-center gap-2 mb-2">
+        <input type="radio" id="bank" name="payment" class="accent-primary">
+        <label for="bank" class="text-sm">Bank</label>
+        <img src="https://img.icons8.com/color/24/000000/bank-card-back-side.png" class="ml-2" />
+        <img src="https://img.icons8.com/color/24/000000/visa.png" />
+        <img src="https://img.icons8.com/color/24/000000/mastercard.png" />
+        <img src="https://img.icons8.com/color/24/000000/paytm.png" />
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" id="cod" name="payment" checked class="accent-primary">
+        <label for="cod" class="text-sm">Cash on delivery</label>
+      </div>
+    </div>
+
+    <!-- Submit button -->
+    <div class="text-center">
+      <button onclick="submitOrder()" class="bg-primary px-6 py-3 w-full text-white font-semibold rounded">Place Order</button>
+    </div>
+  </div>
+
+  <script>
+    const checkoutList = document.getElementById("checkout-list");
+    let items = JSON.parse(sessionStorage.getItem("checkoutData")) || [];
+    let singleProduct = JSON.parse(sessionStorage.getItem("checkoutProduct"));
+
+    if (!items.length && singleProduct) {
+      items = [{ ...singleProduct }];
+    }
+
+    let total = 0;
+    items.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "flex items-center gap-4";
+      div.innerHTML = `
+        <img src="${item.image}" class="w-16 h-16 object-cover rounded border">
+        <div class="flex-1">
+          <div class="font-medium">${item.title || item.name}</div>
+          <div class="text-sm text-gray-600">$${item.price.toFixed(2)}</div>
+          <div class="text-sm">Qty: ${item.quantity}</div>
+        </div>
+      `;
+      checkoutList.appendChild(div);
+      total += item.price * item.quantity;
+    });
+
+    document.getElementById("subtotal").textContent = `$${total.toFixed(2)}`;
+    document.getElementById("total").textContent = `$${total.toFixed(2)}`;
+
+    function submitOrder() {
+      const paymentMethod = document.querySelector('input[name="payment"]:checked');
+      if (!paymentMethod) {
+        alert("Silakan pilih metode pembayaran!");
+        return;
+      }
+
+      const selectedMethod = paymentMethod.id === "bank" ? "Bank Transfer" : "Cash on Delivery";
+
+      const order = {
+        items: items,
+        total: total,
+        paymentMethod: selectedMethod,
+        date: new Date().toISOString()
+      };
+
+      sessionStorage.setItem("orderData", JSON.stringify(order));
+      sessionStorage.removeItem("checkoutData");
+      sessionStorage.removeItem("checkoutProduct");
+      localStorage.removeItem("cart");
+
+      alert(`Pesanan berhasil dengan metode: ${selectedMethod}`);
+      window.location.href = "confirm.html";
+    }
+  </script>
+</body>
+</html>

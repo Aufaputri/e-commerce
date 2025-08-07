@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Profile - Profumade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-700 text-sm font-sans">
+
+  <!-- Header -->
+    <div class="bg-black text-white text-sm text-center py-2 px-4">
+    Summer Sale For All Perfume And Free Express Delivery - OFF 50%! 
+    <a href="#" class="font-bold underline ml-2">ShopNow</a>
+  </div>
+   <nav class="flex justify-between items-center px-8 py-4 border-b">
+  <div class="text-xl font-bold">Profumade</div>
+
+  <ul class="flex space-x-6 text-sm">
+    <li><a href="#" class="underline underline-offset-4">Home</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+
+  <div class="flex items-center space-x-4">
+    <!-- Search bar -->
+    <div class="relative">
+      <input type="text" placeholder="Search..." class="border rounded-full px-4 py-1 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-primary" />
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 absolute top-1/2 right-3 transform -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M16.65 16.65A7 7 0 1110 3a7 7 0 016.65 13.65z" />
+      </svg>
+    </div>
+
+     <!-- Cart Icon -->
+    <a href="cart.html" class="relative ml-4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h13l-1.5 6H7l-2-8H3m5 0l1.5-6h9l1 4H7z" />
+      </svg>
+      <span id="cart-count" class="absolute -top-2 -right-2 bg-primary text-white text-xs px-1 rounded-full">2</span>
+    </a>
+
+    <!-- Profile Icon -->
+    <a href="profile.html">
+      <img src="image/jisoo2.jpg" alt="Profile" class="h-8 w-8 rounded-full object-cover" />
+      </a>
+
+  </div>
+</nav>
+
+  <!-- Profile Content -->
+  <section class="p-8">
+    <div class="bg-gray-100 rounded-md h-16 mb-6"></div>
+
+    <div class="flex items-center gap-6 mb-6">
+      <img src="image/jisoo2.jpg" class="rounded-full w-16 h-16"/>
+      <div>
+        <h2 class="font-semibold text-lg">Kim Jisoo</h2>
+        <p class="text-gray-500">jisookim@gmail.com</p>
+      </div>
+    </div>
+
+    <!-- Form Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div>
+        <label class="block text-gray-600 mb-1">Full Name</label>
+        <input type="text" placeholder="Kim Jisoo" class="w-full border rounded px-3 py-2" />
+      </div>
+      <div>
+        <label class="block text-gray-600 mb-1">Nick Name</label>
+        <input type="text" placeholder="Jisoo" class="w-full border rounded px-3 py-2" />
+      </div>
+      <div>
+        <label class="block text-gray-600 mb-1">Gender</label>
+        <input type="text" placeholder="Woman" class="w-full border rounded px-3 py-2" />
+      </div>
+      <div>
+        <label class="block text-gray-600 mb-1">Country</label>
+        <input type="text" placeholder="Indonesia" class="w-full border rounded px-3 py-2" />
+      </div>
+      <div>
+        <label class="block text-gray-600 mb-1">Language</label>
+       <input type="text" placeholder="Bahasa Indonesia" class="w-full border rounded px-3 py-2" />
+      </div>
+      <div>
+        <label class="block text-gray-600 mb-1">Time Zone</label>
+       <input type="text" placeholder="WIB" class="w-full border rounded px-3 py-2" />
+      </div>
+    </div>
+
+    <!-- Email Address -->
+    <div class="mb-4">
+      <h3 class="font-semibold mb-2">My email Address</h3>
+      <div class="flex items-center gap-4 mb-2">
+        <span class="bg-blue-100 text-blue-500 rounded-full p-2">📧</span>
+        <div>
+          <p>jisookim@gmail.com</p>
+          <p class="text-xs text-gray-500">1 month ago</p>
+        </div>
+      </div>
+      <button class="text-blue-500 text-sm">+ Add Email Address</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+   <footer class="bg-black text-white py-12">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 px-6 text-sm">
+    <!-- Profumade -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Profumade</h3>
+      <p>Get 10% off your first order</p>
+    </div>
+
+    <!-- Support -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Support</h3>
+      <p>111 Billie, Irene,<br>Jakarta, Indonesia.</p>
+      <p class="mt-2">profumade@gmail.com</p>
+      <p>+88015~7777~3333</p>
+    </div>
+
+    <!-- Account -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Account</h3>
+      <ul>
+        <li><a href="#" class="hover:underline">My Account</a></li>
+        <li><a href="#" class="hover:underline">Login / Register</a></li>
+        <li><a href="#" class="hover:underline">Cart</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Link -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Quick Link</h3>
+      <ul>
+        <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+        <li><a href="#" class="hover:underline">Terms Of Use</a></li>
+        <li><a href="#" class="hover:underline">FAQ</a></li>
+        <li><a href="#" class="hover:underline">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Download App -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Download App</h3>
+      <p class="text-xs mb-2">Save $3 with App New User Only</p>
+      <div class="flex space-x-2 mb-3">
+        <img src="image/qr code.png" alt="QR" class="w-12 h-12">
+        <div class="flex flex-col space-y-1">
+          <img src="image/google play.png" alt="Google Play" class="w-24">
+          <img src="image/app store.png" alt="App Store" class="w-24">
+        </div>
+      </div>
+      <div class="flex space-x-3 mt-2">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center text-gray-400 text-xs mt-10">
+    © Aufa Putri 2025
+  </div>
+</footer>
+
+</body>
+</html>
